@@ -1,0 +1,236 @@
+/* Import Open Sans font */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Open Sans', sans-serif;
+  background: linear-gradient(-45deg, #2e2e2e, #1a1a1a, #3b3b3b, #121212);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #eee;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(0,0,0,0.7);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #00bfa5;
+  letter-spacing: 2px;
+  user-select: none;
+}
+
+.social-icons a {
+  color: #eee;
+  margin-left: 1.5rem;
+  font-size: 1.6rem;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #00bfa5;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.container {
+  background: rgba(20, 20, 20, 0.85);
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 191, 165, 0.5);
+  width: 100%;
+  max-width: 70%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.encode-section, .decode-section {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  color: #00bfa5;
+}
+
+textarea {
+  background: #121212;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  color: #eee;
+  margin-bottom: 1rem;
+  transition: border-color 0.3s ease;
+  font-family: 'Open Sans', sans-serif;
+  resize: vertical; /* allow vertical resize */
+  min-height: 100px; /* or any preferred height */
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #00bfa5;
+  box-shadow: 0 0 8px #00bfa5;
+}
+
+
+button {
+  background: #00bfa5;
+  color: #121212;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 1rem;
+  align-self: flex-start;
+}
+
+button:hover {
+  background: #008c7c;
+}
+
+.result{
+  height: 100%;
+}
+.result h3 {
+  font-weight: 600;
+  color: #00bfa5;
+  margin-bottom: 0.4rem;
+}
+
+.result p {
+  overflow-y: auto;
+  height: 5rem;
+  background: #1c1c1c;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: #ccc;
+  word-break: break-word;
+  min-height: 2.4rem;
+  user-select: text;
+}
+
+.result p::-webkit-scrollbar {
+  display: none;
+}
+
+.word-bubble {
+  display: inline-block;
+  background: rgba(0, 191, 165, 0.3);
+  color: #00bfa5;
+  padding: 0.25rem 0.6rem;
+  margin: 0 0.8rem 0.8rem 0;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(0, 191, 165, 0.5);
+  user-select: text;
+  transition: background-color 0.3s ease;
+}
+
+.word-bubble:hover {
+  background: rgba(0, 191, 165, 0.6);
+}
+
+.copy-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#encodeingToken {
+  flex: 1;
+  user-select: text;
+  background: #1c1c1c;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: #ccc;
+  word-break: break-word;
+  min-height: 2.4rem;
+  margin: 0;
+}
+
+/* Style the copy button */
+#copyTokenBtn {
+  background: #00bfa5;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  color: #121212;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+
+#copyTokenBtn:hover {
+  background: #008c7c;
+}
+
+#copyTokenBtn:focus {
+  outline: 2px solid #00bfa5;
+  outline-offset: 2px;
+}
+
+#decodeingResult{
+  height: 80% !important;
+
+}
+
+/* Responsive on small screens */
+@media (max-width: 700px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}

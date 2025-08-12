@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Encode</title>
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Google Fonts (Open Sans like OpenAI uses) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome CDN for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="site-name">Encode.</div>
+      <div class="social-icons">
+        <a href="https://github.com/Skikbal" target="_blank" title="GitHub"
+          ><i class="fab fa-github"></i
+        ></a>
+        <a
+          href="https://www.linkedin.com/in/skikbal/"
+          target="_blank"
+          title="LinkedIn"
+          ><i class="fab fa-linkedin"></i
+        ></a>
+        <a href="https://x.com/_sk_ikbal_" target="_blank" title="X"
+          ><i class="fa-brands fa-x-twitter"></i
+        ></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="container">
+        <div class="encode-section">
+          <label for="encodeingText">Encode Text</label>
+          <textarea
+            id="encodeingText"
+            placeholder="Type text to encode..."
+            rows="3"
+          ></textarea>
+
+          <div class="result">
+            <h3>Original:</h3>
+            <p id="encodeingResult"></p>
+          </div>
+          <div class="result">
+            <h3>Tokenized:</h3>
+            <div class="copy-container">
+              <p id="encodeingToken"></p>
+              <button
+                id="copyTokenBtn"
+                title="Copy to clipboard"
+                aria-label="Copy tokenized text"
+              >
+                <i class="fas fa-copy"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="decode-section">
+          <label for="decodeingText">Decode Tokens</label>
+          <textarea
+            id="decodeingText"
+            placeholder="Paste tokens to decode..."
+            rows="3"
+          ></textarea>
+          <button id="decodingButton">Decode</button>
+          <div class="result">
+            <h3>Decoded Text:</h3>
+            <p id="decodeingResult"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
